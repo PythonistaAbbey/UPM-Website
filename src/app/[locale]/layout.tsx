@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "../globals.css";
-import { isLocale, locales, t } from "@/lib/i18n";
+import { isLocale, locales, t, withBase } from "@/lib/i18n";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     robots: { index: false, follow: false },
     // Absolute hreflang URLs need a base; set SITE_URL to the preview host when deployed.
     metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
-    alternates: { languages: { en: "/en", ms: "/ms" } },
+    alternates: { languages: { en: withBase("/en/"), ms: withBase("/ms/") } },
   };
 }
 
